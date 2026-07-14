@@ -1,0 +1,13 @@
+# Python virtual environment
+env/
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# OS files
+Thumbs.db
+.DS_Store

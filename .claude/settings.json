@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import shapefile, pyproj; print\\('pyshp', shapefile.__version__\\); print\\('pyproj', pyproj.__version__\\)\")",
+      "Bash(python \"C:\\\\Users\\\\TRAINI~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\d--GEE\\\\409d1112-d01e-49f0-b70b-d79ddc02a34b\\\\scratchpad\\\\shp2geojson.py\")",
+      "Bash(python \"C:\\\\Users\\\\TRAINI~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\d--GEE\\\\409d1112-d01e-49f0-b70b-d79ddc02a34b\\\\scratchpad\\\\make_html.py\")",
+      "Bash(gh auth *)",
+      "Bash(gh api *)",
+      "PowerShell(\\(Get-Command gh -ErrorAction SilentlyContinue\\).Source; if \\($?\\) { gh auth status })",
+      "PowerShell(Write-Output \"git: $\\(\\(Get-Command git -ErrorAction SilentlyContinue\\).Source\\)\"; Write-Output \"GH_TOKEN set: $\\([bool]$env:GH_TOKEN\\)\"; Write-Output \"GITHUB_TOKEN set: $\\([bool]$env:GITHUB_TOKEN\\)\")",
+      "PowerShell(git config --get credential.helper; Write-Output \"---\"; try { $r = Invoke-RestMethod -Uri \"https://api.github.com/orgs/Apple2GIS\" -Headers @{ \"User-Agent\"=\"claude\" } -ErrorAction Stop; Write-Output \"Org reachable: $\\($r.login\\)\" } catch { Write-Output \"API test: $\\($_.Exception.Message\\)\" })",
+      "PowerShell(try { $r = Invoke-RestMethod -Uri \"https://api.github.com/users/Apple2GIS\" -Headers @{ \"User-Agent\"=\"claude\" }; Write-Output \"type=$\\($r.type\\) login=$\\($r.login\\)\" } catch { Write-Output \"users endpoint: $\\($_.Exception.Message\\)\" })",
+      "PowerShell(Get-ChildItem -Force d:\\\\GEE | Select-Object Mode, Length, Name | Format-Table -AutoSize; Write-Output \"--- total files \\(recursive\\) ---\"; \\(Get-ChildItem -Recurse -File d:\\\\GEE -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum\\) | ForEach-Object { \"count=$\\($_.Count\\) sizeMB=$\\([math]::Round\\($_.Sum/1MB,2\\)\\)\" })",
+      "PowerShell(foreach \\($d in @\\('.claude','env','Example'\\)\\) { $p = \"d:\\\\GEE\\\\$d\"; $s = \\(Get-ChildItem -Recurse -File $p -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum\\); Write-Output \\(\"{0,-10} count={1,-6} sizeMB={2}\" -f $d, $s.Count, [math]::Round\\($s.Sum/1MB,2\\)\\) }; Write-Output \"--- env top level ---\"; Get-ChildItem -Force d:\\\\GEE\\\\env | Select-Object -ExpandProperty Name; Write-Output \"--- Example top level ---\"; Get-ChildItem -Force d:\\\\GEE\\\\Example | Select-Object Name, Length)",
+      "PowerShell(git lfs version 2>&1)",
+      "PowerShell(Write-Output \"user.name=$\\(git config --global user.name\\)\"; Write-Output \"user.email=$\\(git config --global user.email\\)\"; Write-Output \"core.autocrlf=$\\(git config --global core.autocrlf\\)\")",
+      "PowerShell(cd d:\\\\GEE; git add -A 2>&1; Write-Output \"--- staged summary ---\"; git status --short | Measure-Object -Line | ForEach-Object { \"staged entries: $\\($_.Lines\\)\" }; Write-Output \"--- LFS staged files ---\"; git lfs status 2>&1 | Select-Object -First 20; Write-Output \"--- confirm env excluded ---\"; git status --short | Select-String \"env/\" | Select-Object -First 3)"
+    ]
+  }
+}
